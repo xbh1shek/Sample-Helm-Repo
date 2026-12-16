@@ -1,0 +1,81 @@
+# Production uses multiple replicas, conservative autoscaling, and PDBs.
+# Review these values against actual capacity and availability requirements.
+global:
+  environment: prod
+
+catalogApi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+ordersApi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+identityApi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+paymentsApi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+inventoryApi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+customerPortal:
+  replicaCount: 3
+  ingress:
+    hosts:
+      - host: portal.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+adminConsole:
+  replicaCount: 3
+  ingress:
+    hosts:
+      - host: admin.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+apiGateway:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+  ingress:
+    hosts:
+      - host: api.example.com
+        paths:
+          - path: /
+            pathType: Prefix

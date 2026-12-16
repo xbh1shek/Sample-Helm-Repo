@@ -1,0 +1,2 @@
+# Helm packages produced while resolving the local umbrella-chart dependency.
+charts/platform/charts/*.tgz

@@ -1,0 +1,86 @@
+# Global values are passed to every dependency. Use them for cross-cutting
+# metadata rather than repeating the environment name in every workload.
+global:
+  environment: test
+
+# Each top-level key matches one dependency alias from Chart.yaml. Values under
+# an alias are passed only to that instance of the reusable workload chart.
+catalogApi:
+  nameOverride: catalog-api
+  componentType: api
+  image:
+    repository: ghcr.io/example-org/catalog-api
+    tag: "1.0.0"
+
+ordersApi:
+  nameOverride: orders-api
+  componentType: api
+  image:
+    repository: ghcr.io/example-org/orders-api
+    tag: "1.0.0"
+
+identityApi:
+  nameOverride: identity-api
+  componentType: api
+  image:
+    repository: ghcr.io/example-org/identity-api
+    tag: "1.0.0"
+
+paymentsApi:
+  nameOverride: payments-api
+  componentType: api
+  image:
+    repository: ghcr.io/example-org/payments-api
+    tag: "1.0.0"
+
+inventoryApi:
+  nameOverride: inventory-api
+  componentType: api
+  image:
+    repository: ghcr.io/example-org/inventory-api
+    tag: "1.0.0"
+
+customerPortal:
+  nameOverride: customer-portal
+  componentType: frontend
+  image:
+    repository: ghcr.io/example-org/customer-portal
+    tag: "1.0.0"
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: portal.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+
+adminConsole:
+  nameOverride: admin-console
+  componentType: frontend
+  image:
+    repository: ghcr.io/example-org/admin-console
+    tag: "1.0.0"
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: admin.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+
+apiGateway:
+  nameOverride: api-gateway
+  componentType: gateway
+  image:
+    repository: ghcr.io/example-org/api-gateway
+    tag: "1.0.0"
+  ingress:
+    enabled: true
+    className: nginx
+    hosts:
+      - host: api.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix

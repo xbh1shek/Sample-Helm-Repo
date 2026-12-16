@@ -1,0 +1,39 @@
+{{/*
+Helm runs this Pod only when `helm test` is requested. It checks the workload's
+readiness URL through its Service; the application image must implement it.
+*/}}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "workload.fullname" . }}-test-connection"
+  labels:
+    {{- include "workload.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  containers:
+    - name: curl
+      image: curlimages/curl:8.10.1
+      imagePullPolicy: IfNotPresent
+      command:
+        - curl
+      args:
+        - --fail
+        - --silent
+        - --show-error
+        - --retry
+        - "10"
+        - --retry-connrefused
+        - --retry-delay
+        - "2"
+        - "http://{{ include "workload.fullname" . }}:{{ .Values.service.port }}{{ .Values.probes.readiness.path }}"
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 10001
+        capabilities:
+          drop:
+            - ALL

@@ -1,0 +1,80 @@
+# Stage mirrors production behavior while using smaller scaling limits.
+global:
+  environment: stage
+
+catalogApi:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+ordersApi:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+identityApi:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+paymentsApi:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+inventoryApi:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+customerPortal:
+  replicaCount: 2
+  ingress:
+    hosts:
+      - host: portal.stage.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+adminConsole:
+  replicaCount: 2
+  ingress:
+    hosts:
+      - host: admin.stage.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+apiGateway:
+  replicaCount: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+  ingress:
+    hosts:
+      - host: api.stage.example.com
+        paths:
+          - path: /
+            pathType: Prefix

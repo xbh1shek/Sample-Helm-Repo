@@ -1,0 +1,14 @@
+{{/*
+Render non-sensitive application settings only when the caller supplied them.
+Secret material belongs in an externally managed Kubernetes Secret instead.
+*/}}
+{{- if .Values.appConfig }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "workload.configMapName" . }}
+  labels:
+    {{- include "workload.labels" . | nindent 4 }}
+data:
+  {{- toYaml .Values.appConfig | nindent 2 }}
+{{- end }}

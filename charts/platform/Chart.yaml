@@ -1,0 +1,46 @@
+apiVersion: v2
+name: sample-platform
+description: An educational umbrella chart for a multi-service platform
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+home: https://github.com/xbh1shek/Sample-Helm-Repo
+keywords:
+  - helm
+  - umbrella-chart
+  - sample
+
+# Each alias is an independent instance of the same reusable workload chart.
+dependencies:
+  - name: workload
+    alias: catalogApi
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: ordersApi
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: identityApi
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: paymentsApi
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: inventoryApi
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: customerPortal
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: adminConsole
+    version: 0.1.0
+    repository: file://../workload
+  - name: workload
+    alias: apiGateway
+    version: 0.1.0
+    repository: file://../workload

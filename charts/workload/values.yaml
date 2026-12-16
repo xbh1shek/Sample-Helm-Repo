@@ -1,0 +1,114 @@
+# Defaults for one application. The umbrella chart overrides the name and
+# image for each instance; environment files override scaling and ingress.
+nameOverride: ""
+fullnameOverride: ""
+componentType: service
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/example-org/sample-app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+  # - name: private-registry-credentials
+
+containerPort: 8080
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Non-secret settings become a ConfigMap. Keep values as strings.
+appConfig: {}
+  # ASPNETCORE_ENVIRONMENT: Production
+  # LOG_LEVEL: Information
+
+# Names of Secrets managed outside this chart. Their keys are exposed as env vars.
+existingSecretNames: []
+  # - application-secrets
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 10001
+  capabilities:
+    drop:
+      - ALL
+
+# Mount a writable scratch directory while keeping the container root filesystem read-only.
+tmpVolume:
+  enabled: true
+  mountPath: /tmp
+
+# Configure paths to match the health endpoints implemented by your image.
+probes:
+  startup:
+    path: /health/startup
+    initialDelaySeconds: 0
+    periodSeconds: 5
+    failureThreshold: 30
+  liveness:
+    path: /health/live
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    failureThreshold: 3
+  readiness:
+    path: /health/ready
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    failureThreshold: 3
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts: []
+    # - host: app.example.com
+    #   paths:
+    #     - path: /
+    #       pathType: Prefix
+  tls: []
+    # - secretName: app-example-com-tls
+    #   hosts:
+    #     - app.example.com
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+topologySpreadConstraints: []

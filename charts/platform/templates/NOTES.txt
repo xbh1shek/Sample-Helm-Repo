@@ -1,0 +1,12 @@
+Sample platform release installed.
+
+This umbrella chart creates eight workloads and three Ingress resources when
+the configured image repositories are available. Replace the example images
+and domains before expecting application traffic to work.
+
+Inspect the resources:
+  kubectl get deploy,svc,ingress,hpa,pdb
+
+Ingress requires a controller and DNS records for the configured hosts.
+Autoscaling requires a cluster metrics API. Run `helm test {{ .Release.Name }}`
+after the application pods are ready to check each Service's readiness endpoint.

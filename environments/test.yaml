@@ -1,0 +1,39 @@
+# Fast, inexpensive integration environment. The platform chart supplies
+# workload defaults; this file changes only settings that differ in test.
+global:
+  environment: test
+
+catalogApi:
+  replicaCount: 1
+ordersApi:
+  replicaCount: 1
+identityApi:
+  replicaCount: 1
+paymentsApi:
+  replicaCount: 1
+inventoryApi:
+  replicaCount: 1
+customerPortal:
+  replicaCount: 1
+  ingress:
+    hosts:
+      - host: portal.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+adminConsole:
+  replicaCount: 1
+  ingress:
+    hosts:
+      - host: admin.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+apiGateway:
+  replicaCount: 1
+  ingress:
+    hosts:
+      - host: api.test.example.com
+        paths:
+          - path: /
+            pathType: Prefix
